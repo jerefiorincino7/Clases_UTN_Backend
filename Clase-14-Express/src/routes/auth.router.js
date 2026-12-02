@@ -41,7 +41,7 @@ authRouter.post(
 
         // 2. Validar que el usuario no exista (para eso usar el email)
         const usuarioExistente = await buscarUsuarioPorEmail(emailNormalizado)
-
+      
         if (usuarioExistente) {
             return response.status(409).json({
                 ok: false,

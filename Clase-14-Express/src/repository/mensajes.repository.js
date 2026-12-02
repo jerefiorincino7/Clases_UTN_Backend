@@ -41,5 +41,3 @@ export async function eliminarMensajePorId(mensaje_id) {
     const resultado = await Mensaje.findByIdAndDelete(mensaje_id);
     return resultado;
 }
-
-a

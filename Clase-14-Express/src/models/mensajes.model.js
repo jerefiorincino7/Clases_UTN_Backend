@@ -25,5 +25,3 @@ const mensajeSchema = new mongoose.Schema({
 export const MENSAJES_COLLECTION_NAME = "mensajes";
 const Mensaje = mongoose.model(MENSAJES_COLLECTION_NAME, mensajeSchema);
 export default Mensaje;
-
-a

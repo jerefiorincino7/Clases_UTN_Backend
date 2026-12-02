@@ -20,5 +20,3 @@ const ENVIRONMENT = {
 
 
 export default ENVIRONMENT
-
-a

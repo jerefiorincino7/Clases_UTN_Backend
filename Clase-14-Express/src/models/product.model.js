@@ -22,5 +22,3 @@ export const PRODUCTOS_COLLECTION_NAME = 'productos'
 const Producto = mongoose.model(PRODUCTOS_COLLECTION_NAME, productSchema)
 
 export default Producto
-
-a

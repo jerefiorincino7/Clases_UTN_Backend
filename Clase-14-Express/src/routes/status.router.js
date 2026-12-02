@@ -32,5 +32,3 @@ statusRouter.get(
 
 
 export default statusRouter
-
-a
