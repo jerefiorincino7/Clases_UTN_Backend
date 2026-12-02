@@ -23,3 +23,5 @@ export async function obtenerMembresiasPorEspacioTrabajo(id_espacio){
     
     return result
 }
+
+a

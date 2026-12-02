@@ -25,3 +25,5 @@ export const USUARIOS_COLLECTION_NAME = "usuarios"
 const Usuario = mongoose.model(USUARIOS_COLLECTION_NAME, userSchema)
 
 export default Usuario
+
+a

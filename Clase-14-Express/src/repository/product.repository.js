@@ -35,3 +35,5 @@ export async function actualizarProductoPorId(product_id, updated_product) {
     )
     return productoActualizado
 }
+
+a

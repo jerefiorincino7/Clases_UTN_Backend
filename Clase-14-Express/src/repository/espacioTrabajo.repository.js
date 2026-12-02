@@ -25,3 +25,5 @@ export async function buscarEspacioPorId(espacio_id){
 export async function obtenerEspacios(){
     return await EspacioTrabajo.find()
 }
+
+a

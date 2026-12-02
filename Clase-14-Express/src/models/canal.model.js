@@ -23,3 +23,5 @@ export const CANAL_COLLECTION_NAME = "canal"
 
 const Canal = mongoose.model(CANAL_COLLECTION_NAME, canalSchema)
 export default Canal
+
+a

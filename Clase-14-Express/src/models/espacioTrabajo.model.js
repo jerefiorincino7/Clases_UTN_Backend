@@ -18,3 +18,5 @@ export const ESPACIOS_TRABAJO_COLLECTION_NAME = "espaciosTrabajo"
 
 const EspacioTrabajo = mongoose.model(ESPACIOS_TRABAJO_COLLECTION_NAME, espacioTrabajoSchema)
 export default EspacioTrabajo
+
+a
