@@ -1,11 +1,11 @@
 import mongoose from "mongoose"
 
 const espacioTrabajoSchema = new mongoose.Schema({
-    titulo: {
+    title: {
         type: String,
         required: true
     },
-    descripcion: {
+    description: {
         type: String
     },
     fecha_creacion: {

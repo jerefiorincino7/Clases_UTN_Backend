@@ -1,7 +1,7 @@
 import EspacioTrabajo from "../models/espacioTrabajo.model.js";
 
 export async function crearEspacio (title, description){
-    await EspacioTrabajo.create({
+    return await EspacioTrabajo.create({
         title: title,
         description: description
     })
