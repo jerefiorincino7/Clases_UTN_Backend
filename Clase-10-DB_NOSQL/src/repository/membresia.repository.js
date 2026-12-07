@@ -2,7 +2,7 @@ import Membresia from "../models/membresias.model.js";
 
 
 
-export async function crearMembresia(rol, id_usuario, id_espacio) {
+export async function crearMembresia (rol, id_usuario, id_espacio){
     await Membresia.create({
         rol: rol,
         fk_id_usuario: id_usuario,
@@ -10,7 +10,7 @@ export async function crearMembresia(rol, id_usuario, id_espacio) {
     })
 }
 
-export async function obtenerMembresiasPorEspacioTrabajo(id_espacio) {
+export async function obtenerMembresiasPorEspacioTrabajo(id_espacio){
 
     /* 
     populate nos permite traer datos de otra coleccion
@@ -18,8 +18,8 @@ export async function obtenerMembresiasPorEspacioTrabajo(id_espacio) {
     */
 
     const result = await Membresia
-        .find({ fk_id_espacio_trabajo: id_espacio })
-        .populate('fk_id_usuario', 'nombre email')
-
+    .find({fk_id_espacio_trabajo: id_espacio})
+    .populate('fk_id_usuario', 'nombre email')
+    
     return result
 }

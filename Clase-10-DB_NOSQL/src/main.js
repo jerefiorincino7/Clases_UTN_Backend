@@ -14,7 +14,7 @@ connectMongoDB()
 
 
 
-async function probar() {
+async function probar (){
     const result = await obtenerCanalPorId('6afb113499ea7a3c88fdd27a')
     console.log(result)
 
