@@ -10,14 +10,34 @@ export default function RegisterScreen() {
         password: ''
     })
 
-    console.log(formState)
+    const [loading, setLoading] = useState(false)
+    const [response, setResponse] = useState(null)
+    const [error, setError] = useState(null)
+
+
+    async function registerUser (){
+        try{
+            setLoading(true)
+            const data = await register(formState.name, formState.email, formState.password)
+            if(!data.ok){
+                throw new Error(data.message)
+            }
+            setResponse(data)
+        }
+        catch(error){
+            setError(error.message)
+        }
+        finally{
+            setLoading(false)
+        }
+    }
 
     function handleSubmitRegister (event){
 
         //Los formularios por defecto recargan la pagina al enviarse
         event.preventDefault()
 
-        register(formState.name, formState.email, formState.password)
+        registerUser()
     }   
     return (
         <div>
@@ -53,7 +73,19 @@ export default function RegisterScreen() {
                         onChange={onChangeInput}
                     />
                 </div>
-                <button type='input'>Iniciar sesion</button>
+                {
+                    response && !loading && <span>Registrado exitosamente!</span>
+                }
+                {
+                    error && !loading && <span>Error: {error}</span>
+                }
+
+                {
+                    loading 
+                    ? <button>Cargando</button>
+                    : <button type='input'>Registrarme</button>
+                }
+                
             </form>
         </div>
     )
