@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import useForm from '../../Hooks/useForm'
 import { register } from '../../services/authService'
-import useRequest from '../../hooks/useRequest'
+import useRequest from '../../Hooks/useRequest'
 import { Link, useNavigate } from 'react-router'
 import './RegisterScreen.css'
 
