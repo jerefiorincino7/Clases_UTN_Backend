@@ -145,6 +145,10 @@ class AuthController {
             throw error
         }
 
+        if (datos_token.proposito === 'reset_password') {
+            throw new ServerError("Token de verificación inválido", 401)
+        }
+
         const usuario = await buscarUsuarioPorId(datos_token.id);
 
         if (!usuario) {
@@ -197,6 +201,102 @@ class AuthController {
         return response.status(200).json({
             ok: true,
             message: MENSAJE_GENERICO
+        })
+    }
+
+    /* 
+    POST /api/auth/forgot-password
+    body: {email}
+
+    1. Validar que el email este presente y tenga formato valido
+    2. Buscar al usuario por email
+    3. Si el usuario existe, generar un token de recuperacion y enviar el correo
+       con el link al frontend: ${URL_FRONTEND}/reset-password/:reset-token
+    4. Responder SIEMPRE con el mismo mensaje generico para no revelar si el
+       email existe o no (evita enumeracion de usuarios)
+    */
+    async forgotPassword(request, response) {
+        const { email } = request.body || {}
+
+        if (!validarStringRequerido(email)) {
+            throw new ServerError('El campo email es requerido', 400)
+        }
+        if (!validarEmail(email)) {
+            throw new ServerError("El campo email debe tener un formato valido", 400)
+        }
+
+        const MENSAJE_GENERICO = "Si el correo está registrado, te enviaremos las instrucciones para restablecer tu contraseña"
+
+        const usuario = await buscarUsuarioPorEmail(email)
+
+        if (usuario) {
+            await authService.enviarCorreoDeRecuperacion(usuario)
+        }
+
+        return response.status(200).json({
+            ok: true,
+            message: MENSAJE_GENERICO
+        })
+    }
+
+    /* 
+    POST /api/auth/reset-password/:reset_token
+    body: {password}
+
+    1. Validar que la nueva contraseña este presente y tenga al menos 8 caracteres
+    2. Verificar que el token sea valido (firma, expiracion y proposito = reset_password)
+    3. Buscar al usuario por el id del token (si no existe es error)
+    4. Hashear la nueva contraseña con bcrypt y actualizarla en la DB
+    5. Responder con exito. El frontend muestra el mensaje y redirige al login
+    */
+    async resetPassword(request, response) {
+        const { reset_token } = request.params
+        const { password } = request.body || {}
+
+        if (!validarStringRequerido(password)) {
+            throw new ServerError("El campo password es requerido", 400)
+        }
+        if (password.length < 8) {
+            throw new ServerError("La contraseña debe tener al menos 8 caracteres", 400)
+        }
+
+        let datos_token
+
+        try {
+            datos_token = jwt.verify(
+                reset_token,
+                ENVIRONMENT.JWT_SECRET_KEY
+            )
+        } catch (error) {
+            if (
+                error instanceof jwt.JsonWebTokenError ||
+                error instanceof jwt.TokenExpiredError ||
+                error instanceof jwt.NotBeforeError
+            ) {
+                throw new ServerError("El enlace de recuperación es inválido o expiró", 401)
+            }
+            throw error
+        }
+
+        if (datos_token.proposito !== 'reset_password') {
+            throw new ServerError("Token de recuperación inválido", 401)
+        }
+
+        const usuario = await buscarUsuarioPorId(datos_token.id)
+
+        if (!usuario) {
+            throw new ServerError("Usuario no encontrado", 404)
+        }
+
+        const contraseniaEncriptada = await bcrypt.hash(password, 12)
+
+        await actualizarUsuarioPorId(usuario._id, {
+            password: contraseniaEncriptada
+        })
+
+        return response.status(200).json({
+            ok: true,
+            message: "Contraseña actualizada correctamente. Redirigiendo al inicio de sesión..."
         })
     }
 }

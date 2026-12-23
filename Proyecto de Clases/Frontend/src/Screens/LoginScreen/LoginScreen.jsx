@@ -3,6 +3,7 @@ import { login } from '../../services/authService'
 import useForm from '../../Hooks/useForm'
 import useRequest from '../../Hooks/useRequest'
 import useAuth from '../../Hooks/useAuth'
+import PasswordInput from '../../Components/PasswordInput/PasswordInput'
 import { Link, useNavigate } from 'react-router'
 import './LoginScreen.css'
 
@@ -94,9 +95,8 @@ export default function LoginScreen() {
                         <label className="login-label" htmlFor="password">
                             ¿Cuál es tu contraseña?
                         </label>
-                        <input
+                        <PasswordInput
                             className="login-input"
-                            type="password"
                             id="password"
                             name="password"
                             value={formState.password}
@@ -105,6 +105,9 @@ export default function LoginScreen() {
                             required
                             disabled={loading}
                         />
+                        <Link className="login-forgot" to="/forgot-password">
+                            ¿Has olvidado tu contraseña?
+                        </Link>
                     </div>
 
                     {
@@ -142,6 +145,13 @@ export default function LoginScreen() {
                     ¿Primera vez en Slack?{' '}
                     <Link className="login-link" to="/register">
                         Crea una cuenta
+                    </Link>
+                </p>
+
+                <p className="login-footer login-footer--secondary">
+                    ¿Aún no pudiste verificar tu correo electrónico?{' '}
+                    <Link className="login-link" to="/resend-verification-email">
+                        Click aquí
                     </Link>
                 </p>
             </main>
